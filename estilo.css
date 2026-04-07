@@ -1,0 +1,33 @@
+
+#gameCanvas{
+    display: block;
+    margin: 0 auto;
+    cursor: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+::-webkit-scrollbar{
+    width: 8px;
+    background: #0a1220;
+}
+
+::-webkit-scrollbar-thumb{
+    background: #1e3a5f;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background: #2e5a8f;
+}
+
+.w3-text-yellow{
+    text-shadow: 0 0 5px #ff8800;
+}
+
+canvas{
+    transition: box-shadow 0.3s ease;
+}
+
+canvas:hover{
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
