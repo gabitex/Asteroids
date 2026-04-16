@@ -1,0 +1,54 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: linear-gradient(130deg,#743b72 0%,#020d27);
+    min-height: 100vh;/* altura viewport*/
+    display: grid; 
+    place-items: center;
+    font-family: monospace;
+}
+#gameCanvas{
+    display: block;
+    background: linear-gradient(135deg,#7e0c52 0%,#082e8e);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.panel{
+    background: #070d17;
+    border-radius: 12px;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 30px;
+    margin-top: 0px;
+    gap: 50px;
+}
+.contador{
+    color: white;
+    font-size: 1.2rem;
+    padding: 8px 16 px;
+    border-radius: 8px;
+}
+.contador span{
+    color: #ffeb3b;
+    font-weight: bold;
+}
+.controles{
+    display: grid;
+    gap:20 px;
+}
+.tecla{
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+.textotecla{
+    color:rgb(241, 127, 4);
+    margin-left:15px;
+    font-weight: bold;
+    font-size: 1.0rem;
+}
