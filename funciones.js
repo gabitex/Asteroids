@@ -88,21 +88,21 @@ function moverAsteroides(){
 function disparoImpacto(){
     if (!juego.activo) return;
     for (var i = 0; i < juego.disparos.length; i++){
-        for (var j = 0; j < juego.asteroides.length; j++) {
+        for (var j = 0; j < juego.asteroides.length; j++) {//DESDE ACA UTILIZE IA ->para calcular la distancia euclidiana entre el disparo y el centro del asteroide----------------------------------------------------------------------------------------------------------------------
             if (Math.hypot(juego.disparos[i].x - juego.asteroides[j].x, juego.disparos[i].y - juego.asteroides[j].y) < juego.asteroides[j].tamanio) {
                 juego.disparos.splice(i, 1);
                 var a = juego.asteroides[j];
                 juego.asteroides.splice(j, 1);
                 if (a.tamanio > 20) {
-                    for (var k = 0; k < 3; k++){
-                        var t = a.tamanio / 2;
+                    for (var k = 0; k < 3; k++){//ACA utilize IA ->para romper los asteorides en trozos
+                        var t = a.tamanio / 2;// y generar vertices para los nuevos asteroides que son los trozos,tenia problema con la logica
                         var v = [];
                         for (var n = 0; n < 6 + Math.random() * 5; n++) {
                             var ang = (n / (6 + Math.random() * 5)) * Math.PI * 2;
                             v.push({ x: Math.cos(ang) * t * (0.7 + Math.random() * 0.6), y: Math.sin(ang) * t * (0.7 + Math.random() * 0.6) });
                         }
                         juego.asteroides.push({ x: a.x + (Math.random() - 0.5) * 30, y: a.y + (Math.random() - 0.5) * 30, vertices: v, tamanio: t, velocidad: a.velocidad + (Math.random() - 0.5) * 2, velocidadX: (Math.random() - 0.5) * 3, velocidadY: (Math.random() - 0.5) * 3 });
-                    }
+                    }//HASTA ACA <------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
                 }
                 return;
             }
